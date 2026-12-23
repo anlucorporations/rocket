@@ -21,18 +21,18 @@ import {
   MenuItem,
   InputAdornment,
   IconButton,
-  Delete,
-  Edit,
-  Person,
-  Business,
-  Email,
-  Phone,
-  LocationOn,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
 } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import PersonIcon from '@mui/icons-material/Person';
+import BusinessIcon from '@mui/icons-material/Business';
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { customersApi, Customer } from '@/lib/api';
 
 const SORT_OPTIONS = [
@@ -155,7 +155,7 @@ export default function Home() {
           </Typography>
           <Button
             variant="contained"
-            startIcon={<Person />}
+            startIcon={<PersonIcon />}
             onClick={handleCreate}
             sx={{ ml: 1 }}
           >
@@ -179,7 +179,7 @@ export default function Home() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            startIcon={<Business />}
+            startIcon={<BusinessIcon />}
             sx={{ minWidth: 200 }}
           />
           <Select
@@ -208,7 +208,7 @@ export default function Home() {
           </Select>
           <Button
             variant="outlined"
-            startIcon={<InputAdornment position="start"><Business /></InputAdornment>}
+            startIcon={<InputAdornment position="start"><BusinessIcon /></InputAdornment>}
             onClick={() => {
               setSearch('');
               setPage(1);
@@ -240,31 +240,31 @@ export default function Home() {
                   </TableCell>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Business sx={{ fontSize: 20 }} />
+                      <BusinessIcon sx={{ fontSize: 20 }} />
                       {customer.company_name}
                     </Box>
                   </TableCell>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Person sx={{ fontSize: 18 }} />
+                      <PersonIcon sx={{ fontSize: 18 }} />
                       {customer.contact_name || '-'}
                     </Box>
                   </TableCell>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Email sx={{ fontSize: 18 }} />
+                      <EmailIcon sx={{ fontSize: 18 }} />
                       {customer.email || '-'}
                     </Box>
                   </TableCell>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Phone sx={{ fontSize: 18 }} />
+                      <PhoneIcon sx={{ fontSize: 18 }} />
                       {customer.phone || '-'}
                     </Box>
                   </TableCell>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <LocationOn sx={{ fontSize: 18 }} />
+                      <LocationOnIcon sx={{ fontSize: 18 }} />
                       {customer.city || '-'}
                     </Box>
                   </TableCell>
@@ -272,10 +272,10 @@ export default function Home() {
                   <TableCell align="right">
                     <Box sx={{ display: 'flex', gap: 1 }}>
                       <IconButton size="small" onClick={() => handleEdit(customer)}>
-                        <Edit />
+                        <EditIcon />
                       </IconButton>
                       <IconButton size="small" color="error" onClick={() => handleDelete(customer.id!)}>
-                        <Delete />
+                        <DeleteIcon sx={{ color: 'inherit' }} />
                       </IconButton>
                     </Box>
                   </TableCell>
@@ -322,7 +322,7 @@ export default function Home() {
           <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             {editing ? 'Editar Cliente' : 'Nuevo Cliente'}
             <IconButton onClick={() => setOpenDialog(false)}>
-              <Delete sx={{ color: 'inherit' }} />
+              <DeleteIcon sx={{ color: 'inherit' }} />
             </IconButton>
           </DialogTitle>
           <form onSubmit={handleSave}>
@@ -337,7 +337,7 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, company_name: e.target.value })
                 }
-                startIcon={<Business />}
+                startIcon={<BusinessIcon />}
                 required
               />
               <TextField
@@ -349,7 +349,7 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, contact_name: e.target.value })
                 }
-                startIcon={<Person />}
+                startIcon={<PersonIcon />}
               />
               <TextField
                 margin="dense"
@@ -361,7 +361,7 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, email: e.target.value })
                 }
-                startIcon={<Email />}
+                startIcon={<EmailIcon />}
               />
               <TextField
                 margin="dense"
@@ -372,7 +372,7 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, phone: e.target.value })
                 }
-                startIcon={<Phone />}
+                startIcon={<PhoneIcon />}
               />
               <TextField
                 margin="dense"
@@ -383,7 +383,7 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, address: e.target.value })
                 }
-                startIcon={<LocationOn />}
+                startIcon={<LocationOnIcon />}
               />
               <TextField
                 margin="dense"
