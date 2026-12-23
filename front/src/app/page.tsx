@@ -178,7 +178,13 @@ export default function Home() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            startIcon={<BusinessIcon />}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <BusinessIcon />
+                </InputAdornment>
+              ),
+            }}
             sx={{ minWidth: 200 }}
           />
           <Select
@@ -336,7 +342,13 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, company_name: e.target.value })
                 }
-                startIcon={<BusinessIcon />}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <BusinessIcon />
+                    </InputAdornment>
+                  ),
+                }}
                 required
               />
               <TextField
@@ -348,7 +360,13 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, contact_name: e.target.value })
                 }
-                startIcon={<PersonIcon />}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <PersonIcon />
+                    </InputAdornment>
+                  ),
+                }}
               />
               <TextField
                 margin="dense"
@@ -360,7 +378,13 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, email: e.target.value })
                 }
-                startIcon={<EmailIcon />}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <EmailIcon />
+                    </InputAdornment>
+                  ),
+                }}
               />
               <TextField
                 margin="dense"
@@ -371,7 +395,13 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, phone: e.target.value })
                 }
-                startIcon={<PhoneIcon />}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <PhoneIcon />
+                    </InputAdornment>
+                  ),
+                }}
               />
               <TextField
                 margin="dense"
@@ -382,7 +412,13 @@ export default function Home() {
                 onChange={(e) =>
                   setCurrentCustomer({ ...currentCustomer, address: e.target.value })
                 }
-                startIcon={<LocationOnIcon />}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <LocationOnIcon />
+                    </InputAdornment>
+                  ),
+                }}
               />
               <TextField
                 margin="dense"
