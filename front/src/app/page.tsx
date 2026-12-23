@@ -172,7 +172,6 @@ export default function Home() {
         <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
           <TextField
             fullWidth
-            sm="auto"
             label="Buscar por empresa"
             value={search}
             onChange={(e) => {
