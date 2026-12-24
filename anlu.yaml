@@ -12,19 +12,19 @@ spec:
       - backend
       - frontend
   ports:
-    backend: "4100:8000"
-    frontend: "4101:3000"
+    backend: "4102:8000"
+    frontend: "4103:3000"
   public:
     frontend: /
     backend: /api
   health:
     - name: backend
-      url: http://127.0.0.1:4100/customers
+      url: http://127.0.0.1:4102/customers
     - name: frontend
-      url: http://127.0.0.1:4101/
+      url: http://127.0.0.1:4103/
   env:
     APP_ENV: local
-    NEXT_PUBLIC_API_URL: http://127.0.0.1:4100
+    NEXT_PUBLIC_API_URL: http://127.0.0.1:4102
   secrets: {}
   databases: {}
   dependencies: []
