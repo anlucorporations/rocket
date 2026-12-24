@@ -4,8 +4,6 @@ services:
       context: ./back
       dockerfile: Dockerfile
     container_name: rocket-backend
-    ports:
-      - "8000:8000"
     volumes:
       - ./back/northwind.db:/app/northwind.db
     restart: unless-stopped
@@ -23,8 +21,6 @@ services:
       args:
         - NEXT_PUBLIC_API_URL=http://backend:8000
     container_name: rocket-frontend
-    ports:
-      - "3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://backend:8000
     depends_on:

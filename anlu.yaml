@@ -1,0 +1,30 @@
+# Procedimiento preferido: /home/anlucorporationses/workspace/Procedimiento_Despliegue_Preferido_v1.0.md
+# Manifiesto del proyecto para anlu-deploy.
+apiVersion: anlu.local/v1
+kind: Project
+metadata:
+  name: rocket
+  version: "0.1.0"
+spec:
+  compose:
+    file: docker-compose.yml
+    services:
+      - backend
+      - frontend
+  ports:
+    backend: "4100:8000"
+    frontend: "4101:3000"
+  public:
+    frontend: /
+    backend: /api
+  health:
+    - name: backend
+      url: http://127.0.0.1:4100/customers
+    - name: frontend
+      url: http://127.0.0.1:4101/
+  env:
+    APP_ENV: local
+    NEXT_PUBLIC_API_URL: http://127.0.0.1:4100
+  secrets: {}
+  databases: {}
+  dependencies: []
